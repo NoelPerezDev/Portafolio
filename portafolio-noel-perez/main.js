@@ -36,8 +36,8 @@
             });
         });
         
-        // Contact Form Handler con EmailJS
-        // IMPORTANTE: Sustituye estos valores por los tuyos de https://www.emailjs.com
+        // Contact Form Handler 
+       
         const EMAILJS_PUBLIC_KEY = 'TU_PUBLIC_KEY';
         const EMAILJS_SERVICE_ID = 'TU_SERVICE_ID';
         const EMAILJS_TEMPLATE_ID = 'TU_TEMPLATE_ID';
@@ -261,4 +261,5 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Actualizar cada 10 minutos
+
 setInterval(loadWeather, 600000);

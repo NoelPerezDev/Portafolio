@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio | Desarrollador Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                        'mono': ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            light: '#3b82f6',
+                            dark: '#60a5fa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+</head>
+
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans">
+
+    <!-- Navbar -->
+    <nav
+        class="fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio"
+                        class="nav-link text-sm font-medium hover:text-blue-500 dark:hover:text-blue-400">Inicio</a>
+                    <a href="#sobre-mi"
+                        class="nav-link text-sm font-medium hover:text-blue-500 dark:hover:text-blue-400">Sobre mí</a>
+                    <a href="#habilidades"
+                        class="nav-link text-sm font-medium hover:text-blue-500 dark:hover:text-blue-400">Habilidades</a>
+                    <a href="#proyectos"
+                        class="nav-link text-sm font-medium hover:text-blue-500 dark:hover:text-blue-400">Proyectos</a>
+                    <a href="#contacto"
+                        class="nav-link text-sm font-medium hover:text-blue-500 dark:hover:text-blue-400">Contacto</a>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <i class="fas fa-sun text-yellow-500 dark:hidden"></i>
+                        <i class="fas fa-moon text-blue-400 hidden dark:inline"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="themeToggleMobile" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                        <i class="fas fa-sun text-yellow-500 dark:hidden"></i>
+                        <i class="fas fa-moon text-blue-400 hidden dark:inline"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="text-gray-700 dark:text-gray-300">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#inicio" class="block py-2 hover:text-blue-500 dark:hover:text-blue-400">Inicio</a>
+                <a href="#sobre-mi" class="block py-2 hover:text-blue-500 dark:hover:text-blue-400">Sobre mí</a>
+                <a href="#habilidades" class="block py-2 hover:text-blue-500 dark:hover:text-blue-400">Habilidades</a>
+                <a href="#proyectos" class="block py-2 hover:text-blue-500 dark:hover:text-blue-400">Proyectos</a>
+                <a href="#contacto" class="block py-2 hover:text-blue-500 dark:hover:text-blue-400">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Inicio -->
+    <section id="inicio" class="pt-32 pb-20 px-4 min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 animate-fade-in-up">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        Hola, soy<br>
+                        <span class="gradient-text">Noel Pérez</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                        Desarrollador Web Junior
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#proyectos"
+                            class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all">
+                            Ver Proyectos
+                        </a>
+                        <a href="#contacto"
+                            class="px-8 py-3 border-2 border-blue-500 text-blue-500 rounded-lg font-medium hover:bg-blue-500 hover:text-white transition-all">
+                            Contactar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2 flex justify-center animate-fade-in-up">
+                    <!-- FOTO DE PERFIL -->
+                    <div
+                        class="profile-photo w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-blue-500 dark:border-blue-400 shadow-2xl">
+                        <img src="noel.png" alt="Foto de perfil" class="w-full h-full object-cover">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center gradient-text">Sobre Mí</h2>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 md:p-12 shadow-lg">
+                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed text-center">
+                    Estudiante de Desarrollo de Aplicaciones Web, con más de 11 años de experiencia
+                    profesional en el sector industrial. Acostumbrado a entornos exigentes, trabajo en
+                    equipo y cumplimiento de objetivos. En proceso de transición al sector tecnológico,
+                    con alta motivación por aprender, aplicar conocimientos prácticos y desarrollarme como desarrollador
+                    web.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="py-20 px-4 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center gradient-text">Habilidades Técnicas</h2>
+        </div>
+
+        <!-- Carrusel a ancho completo -->
+        <div class="w-full">
+            <div class="skills-track">
+                <div class="skills-carousel">
+                    <!-- HTML -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-html5 text-6xl text-orange-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">HTML</h3>
+                    </div>
+
+                    <!-- CSS -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-css3-alt text-6xl text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">CSS</h3>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-js text-6xl text-yellow-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold">JavaScript</h3>
+                    </div>
+
+                    <!-- Vue.js -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-vuejs text-6xl text-green-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold">Vue.js</h3>
+                    </div>
+
+                    <!-- SQL Oracle -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fas fa-database text-6xl text-red-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">SQL Oracle</h3>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-github text-6xl text-gray-800 dark:text-gray-200 mb-4"></i>
+                        <h3 class="text-lg font-semibold">GitHub</h3>
+                    </div>
+
+                    <!-- Astro -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <svg class="w-16 h-16 mx-auto mb-4" viewBox="0 0 256 366" xmlns="http://www.w3.org/2000/svg"
+                            preserveAspectRatio="xMidYMid">
+                            <path fill="#FF5D01"
+                                d="M182.022 9.147c2.982 3.702 4.502 8.697 7.543 18.687L256 246.074a276.467 276.467 0 0 0-79.426-26.891L133.318 73.008a5.63 5.63 0 0 0-10.802.017L79.784 219.11A276.453 276.453 0 0 0 0 246.004l66.76-218.356c3.042-9.991 4.561-14.985 7.543-18.687C77.251 5.28 80.66 2.8 84.602 1.543c4.807-1.54 10.19-1.54 20.958-1.54h43.604c10.768 0 16.151 0 20.958 1.54c3.942 1.257 7.351 3.737 10.3 7.417 1.628 2.032 2.79 4.502 4.6 8.687Z" />
+                            <path fill="#FF5D01"
+                                d="M189.972 256.46c-10.952 9.364-32.812 15.751-57.992 15.751-30.904 0-56.807-9.621-63.68-22.56-2.458 7.415-3.009 15.903-3.009 21.324 0 0-1.619 26.623 16.898 45.14 0-9.615 7.795-17.41 17.41-17.41 16.48 0 16.46 14.378 16.446 26.043l-.001 1.041c0 17.705 10.82 32.883 26.21 39.28a35.685 35.685 0 0 1-3.588-15.647c0-16.886 9.913-23.173 21.435-30.48 9.167-5.814 19.353-12.274 26.372-25.232a47.588 47.588 0 0 0 5.742-22.735c0-5.06-.786-9.938-2.243-14.516Z" />
+                        </svg>
+                        <h3 class="text-lg font-semibold">Astro</h3>
+                    </div>
+
+                    <!-- PHP -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-php text-6xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">PHP</h3>
+                    </div>
+                    <!-- Claude -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <img src="https://claude.ai/images/claude_app_icon.png" alt="Claude Code Logo"
+                            class="w-16 h-16 mx-auto mb-4 rounded-lg" />
+                        <h3 class="text-lg font-semibold">Claude Code</h3>
+                    </div>
+
+
+                    <!-- C# -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <svg class="w-16 h-16 mx-auto mb-4" viewBox="0 0 256 288" xmlns="http://www.w3.org/2000/svg"
+                            preserveAspectRatio="xMidYMid">
+                            <path
+                                d="M255.569 84.72c-.002-4.83-1.035-9.098-3.124-12.761-2.052-3.602-5.125-6.621-9.247-9.008-34.025-19.619-68.083-39.178-102.097-58.817-9.17-5.294-18.061-5.101-27.163.269C100.395 12.39 32.59 51.237 12.385 62.94 4.064 67.757.015 75.129.013 84.711 0 124.166.013 163.62 0 203.076c.002 4.724.991 8.909 2.988 12.517 2.053 3.711 5.169 6.813 9.386 9.254 20.206 11.703 88.02 50.547 101.56 58.536 9.106 5.373 17.997 5.565 27.17.269 34.015-19.64 68.075-39.198 102.105-58.817 4.217-2.44 7.333-5.544 9.386-9.252 1.994-3.608 2.985-7.793 2.987-12.518 0 0 0-78.889-.013-118.345"
+                                fill="#A179DC" />
+                            <path
+                                d="M128.182 143.241L2.988 215.314c2.053 3.711 5.169 6.813 9.386 9.254 20.206 11.703 88.02 50.547 101.56 58.536 9.106 5.373 17.997 5.565 27.17.269 34.015-19.64 68.075-39.198 102.105-58.817 4.217-2.44 7.333-5.544 9.386-9.252l-124.413-72.062z"
+                                fill="#280068" />
+                            <path
+                                d="M255.569 84.72c-.002-4.83-1.035-9.098-3.124-12.761l-124.263 71.55 124.413 72.062c1.994-3.608 2.985-7.793 2.987-12.518 0 0 0-78.889-.013-118.345"
+                                fill="#390091" />
+                            <g>
+                                <path
+                                    d="M201.892 116.294v13.474h13.474v-13.474h6.737v13.474h13.474v6.737h-13.474v13.473h13.474v6.737h-13.474v13.474h-6.737v-13.474h-13.474v13.474h-6.737v-13.474h-13.473v-6.737h13.473v-13.473h-13.473v-6.737h13.473v-13.474h6.737zm13.474 20.21h-13.474v13.474h13.474v-13.473z"
+                                    fill="#FFF" />
+                                <path
+                                    d="M128.457 48.626c35.144 0 65.827 19.086 82.262 47.456l-.16-.273-41.35 23.808c-8.146-13.793-23.08-23.102-40.213-23.294l-.54-.003c-26.125 0-47.305 21.18-47.305 47.305a47.08 47.08 0 0 0 6.239 23.47c8.154 14.235 23.483 23.836 41.067 23.836 17.693 0 33.109-9.723 41.221-24.11l-.197.345 41.287 23.918c-16.255 28.13-46.518 47.157-81.253 47.536l-1.058.006c-35.255 0-66.025-19.204-82.419-47.724-8.003-13.923-12.582-30.064-12.582-47.277 0-52.466 42.532-95 95-95z"
+                                    fill="#FFF" />
+                            </g>
+                        </svg>
+                        <h3 class="text-lg font-semibold">C#</h3>
+                    </div>
+                </div>
+
+                <!-- Duplicado para efecto infinito -->
+                <div class="skills-carousel" aria-hidden="true">
+                    <!-- HTML -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-html5 text-6xl text-orange-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">HTML</h3>
+                    </div>
+
+                    <!-- CSS -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-css3-alt text-6xl text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">CSS</h3>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-js text-6xl text-yellow-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold">JavaScript</h3>
+                    </div>
+
+                    <!-- Vue.js -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-vuejs text-6xl text-green-500 mb-4"></i>
+                        <h3 class="text-lg font-semibold">Vue.js</h3>
+                    </div>
+
+                    <!-- SQL Oracle -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fas fa-database text-6xl text-red-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">SQL Oracle</h3>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-github text-6xl text-gray-800 dark:text-gray-200 mb-4"></i>
+                        <h3 class="text-lg font-semibold">GitHub</h3>
+                    </div>
+
+                    <!-- Astro -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <svg class="w-16 h-16 mx-auto mb-4" viewBox="0 0 256 366" xmlns="http://www.w3.org/2000/svg"
+                            preserveAspectRatio="xMidYMid">
+                            <path fill="#FF5D01"
+                                d="M182.022 9.147c2.982 3.702 4.502 8.697 7.543 18.687L256 246.074a276.467 276.467 0 0 0-79.426-26.891L133.318 73.008a5.63 5.63 0 0 0-10.802.017L79.784 219.11A276.453 276.453 0 0 0 0 246.004l66.76-218.356c3.042-9.991 4.561-14.985 7.543-18.687C77.251 5.28 80.66 2.8 84.602 1.543c4.807-1.54 10.19-1.54 20.958-1.54h43.604c10.768 0 16.151 0 20.958 1.54c3.942 1.257 7.351 3.737 10.3 7.417 1.628 2.032 2.79 4.502 4.6 8.687Z" />
+                            <path fill="#FF5D01"
+                                d="M189.972 256.46c-10.952 9.364-32.812 15.751-57.992 15.751-30.904 0-56.807-9.621-63.68-22.56-2.458 7.415-3.009 15.903-3.009 21.324 0 0-1.619 26.623 16.898 45.14 0-9.615 7.795-17.41 17.41-17.41 16.48 0 16.46 14.378 16.446 26.043l-.001 1.041c0 17.705 10.82 32.883 26.21 39.28a35.685 35.685 0 0 1-3.588-15.647c0-16.886 9.913-23.173 21.435-30.48 9.167-5.814 19.353-12.274 26.372-25.232a47.588 47.588 0 0 0 5.742-22.735c0-5.06-.786-9.938-2.243-14.516Z" />
+                        </svg>
+                        <h3 class="text-lg font-semibold">Astro</h3>
+                    </div>
+
+                    <!-- PHP -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <i class="fab fa-php text-6xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold">PHP</h3>
+                    </div>
+                    <!-- Claude (duplicado) -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <img src="https://claude.ai/images/claude_app_icon.png" alt="Claude Code Logo"
+                            class="w-16 h-16 mx-auto mb-4 rounded-lg" />
+                        <h3 class="text-lg font-semibold">Claude Code</h3>
+                    </div>
+
+                    <!-- C# -->
+                    <div
+                        class="skill-card-carousel flex-shrink-0 bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg text-center w-40">
+                        <svg class="w-16 h-16 mx-auto mb-4" viewBox="0 0 256 288" xmlns="http://www.w3.org/2000/svg"
+                            preserveAspectRatio="xMidYMid">
+                            <path
+                                d="M255.569 84.72c-.002-4.83-1.035-9.098-3.124-12.761-2.052-3.602-5.125-6.621-9.247-9.008-34.025-19.619-68.083-39.178-102.097-58.817-9.17-5.294-18.061-5.101-27.163.269C100.395 12.39 32.59 51.237 12.385 62.94 4.064 67.757.015 75.129.013 84.711 0 124.166.013 163.62 0 203.076c.002 4.724.991 8.909 2.988 12.517 2.053 3.711 5.169 6.813 9.386 9.254 20.206 11.703 88.02 50.547 101.56 58.536 9.106 5.373 17.997 5.565 27.17.269 34.015-19.64 68.075-39.198 102.105-58.817 4.217-2.44 7.333-5.544 9.386-9.252 1.994-3.608 2.985-7.793 2.987-12.518 0 0 0-78.889-.013-118.345"
+                                fill="#A179DC" />
+                            <path
+                                d="M128.182 143.241L2.988 215.314c2.053 3.711 5.169 6.813 9.386 9.254 20.206 11.703 88.02 50.547 101.56 58.536 9.106 5.373 17.997 5.565 27.17.269 34.015-19.64 68.075-39.198 102.105-58.817 4.217-2.44 7.333-5.544 9.386-9.252l-124.413-72.062z"
+                                fill="#280068" />
+                            <path
+                                d="M255.569 84.72c-.002-4.83-1.035-9.098-3.124-12.761l-124.263 71.55 124.413 72.062c1.994-3.608 2.985-7.793 2.987-12.518 0 0 0-78.889-.013-118.345"
+                                fill="#390091" />
+                            <g>
+                                <path
+                                    d="M201.892 116.294v13.474h13.474v-13.474h6.737v13.474h13.474v6.737h-13.474v13.473h13.474v6.737h-13.474v13.474h-6.737v-13.474h-13.474v13.474h-6.737v-13.474h-13.473v-6.737h13.473v-13.473h-13.473v-6.737h13.473v-13.474h6.737zm13.474 20.21h-13.474v13.474h13.474v-13.473z"
+                                    fill="#FFF" />
+                                <path
+                                    d="M128.457 48.626c35.144 0 65.827 19.086 82.262 47.456l-.16-.273-41.35 23.808c-8.146-13.793-23.08-23.102-40.213-23.294l-.54-.003c-26.125 0-47.305 21.18-47.305 47.305a47.08 47.08 0 0 0 6.239 23.47c8.154 14.235 23.483 23.836 41.067 23.836 17.693 0 33.109-9.723 41.221-24.11l-.197.345 41.287 23.918c-16.255 28.13-46.518 47.157-81.253 47.536l-1.058.006c-35.255 0-66.025-19.204-82.419-47.724-8.003-13.923-12.582-30.064-12.582-47.277 0-52.466 42.532-95 95-95z"
+                                    fill="#FFF" />
+                            </g>
+                        </svg>
+                        <h3 class="text-lg font-semibold">C#</h3>
+                    </div>
+                    <!-- Cloud Code (duplicado) -->
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center gradient-text">Proyectos Destacados</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <!-- Proyecto 1 -->
+                <!-- Proyecto - App del Tiempo -->
+                <div class="project-card block bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                    <div
+                        class="h-48 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center relative overflow-hidden">
+                        <!-- Contenedor del carrusel -->
+                        <div class="weather-carousel-container w-full h-full relative">
+                            <div id="weatherCarousel" class="weather-carousel-track">
+                                <!-- Slide 1: Clima Actual -->
+                                <div class="weather-slide">
+                                    <div id="weatherWidget"
+                                        class="text-white text-center w-full p-4 h-full flex flex-col justify-center">
+                                        <div id="weatherLoading">
+                                            <i class="fas fa-spinner fa-spin text-4xl mb-2"></i>
+                                            <p class="text-sm">Cargando clima...</p>
+                                        </div>
+                                        <div id="weatherData" class="hidden">
+                                            <div class="flex items-center justify-center mb-2">
+                                                <i id="weatherIcon" class="fas fa-cloud-sun text-5xl"></i>
+                                            </div>
+                                            <div class="text-4xl font-bold mb-1">
+                                                <span id="temperature">--</span>°C
+                                            </div>
+                                            <div class="text-lg mb-1" id="description">--</div>
+                                            <div class="text-sm opacity-90">
+                                                <i class="fas fa-wind mr-1"></i><span id="wind">--</span> km/h
+                                                <i class="fas fa-tint ml-2 mr-1"></i><span id="humidity">--</span>%
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Predicción 5 días -->
+                                <div class="weather-slide">
+                                    <div class="text-white p-4 h-full flex flex-col justify-center">
+                                        <h4 class="text-sm font-semibold mb-3 text-center">Próximos 5 días</h4>
+                                        <div id="forecast" class="grid grid-cols-5 gap-2">
+                                            <!-- Se llenará dinámicamente -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Flechas de navegación -->
+                            <button id="weatherPrev" class="weather-nav-btn weather-nav-left hidden">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button id="weatherNext" class="weather-nav-btn weather-nav-right">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-2">
+                                <div class="weather-indicator active" data-slide="0"></div>
+                                <div class="weather-indicator" data-slide="1"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">El Tiempo - El Vendrell</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Predicción meteorológica actual y próximos 5 días
+                        </p>
+                        <div class="mt-4 flex items-center text-blue-500 font-medium">
+                            <i class="fas fa-map-marker-alt mr-2"></i>Tarragona, España
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2, landing -->
+                <a href="https://cozy-speculoos-473f3a.netlify.app/" target="_blank"
+                    class="project-card block bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl">
+
+                    <div class="h-48 overflow-hidden">
+                        <img src="kristina.png" alt="Proyecto 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Landing Page</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Landing page para empresa de fotografía local.</p>
+                        <div class="mt-4 flex items-center text-green-500 font-medium">
+                            Ver proyecto <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </a>
+                <!-- Proyecto 3, reserva restaurante -->
+                <a href="https://confirmacion-reserva.netlify.app/" target="_blank"
+                    class="project-card block bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl">
+
+                    <div class="h-48 overflow-hidden">
+                        <img src="reserva.png" alt="Proyecto 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Confirmación de reserva.</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Confirmación de reserva mediante email.</p>
+                        <div class="mt-4 flex items-center text-pink-500 font-medium">
+                            Ver proyecto <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    </div>
+                </a>
+                <!-- Proyecto 4,contador vue -->
+                <a href="https://lbdl-studio.netlify.app/" target="_blank"
+                    class="project-card block bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl">
+
+                    <div class="h-48 overflow-hidden">
+                        <img src="lbd.jpeg" alt="Proyecto 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lbdl Studio</h3>
+                        <p class="text-gray-600 dark:text-gray-400">Web de negocio local.</p>
+                        <div class="mt-4 flex items-center text-blue-500 font-medium">
+                            Ver proyecto <i class="fas fa-arrow-right ml-2"></i>
+                        </div>
+                    
+                </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Redes Sociales -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-12 gradient-text">Mis Redes</h2>
+            <div class="flex justify-center gap-8 flex-wrap">
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/noel-p%C3%A9rez-a62ba82b3/" class="social-icon" target="_blank"
+                    rel="noopener noreferrer">
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center text-white text-2xl hover:shadow-lg">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/NoelPerezDev" class="social-icon" target="_blank" rel="noopener noreferrer">
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-gray-800 dark:bg-gray-700 flex items-center justify-center text-white text-2xl hover:shadow-lg">
+                        <i class="fab fa-github"></i>
+                    </div>
+                </a>
+
+                <!-- Gmail -->
+                <a href="noel.perezdv@gmail.com" class="social-icon">
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center text-white text-2xl hover:shadow-lg">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/noelperez8/" class="social-icon" target="_blank"
+                    rel="noopener noreferrer">
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center text-white text-2xl hover:shadow-lg">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center gradient-text">Contactame</h2>
+            <form id="contactForm" class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" for="name">Nombre</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" for="email">Email</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" for="subject">Asunto</label>
+                    <input type="text" id="subject" name="subject" required
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2" for="message">Mensaje</label>
+                    <textarea id="message" name="message" rows="5" required
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                    class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all">
+                    Enviar Mensaje
+                </button>
+                <div id="formMessage" class="mt-4 text-center text-sm font-medium hidden"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="mb-4">&copy; 2026 Noel Pérez Correderas. Todos los derechos reservados.</p>
+
+            <p class="text-sm text-gray-500"><a href="tel:+34630089353"
+                    style="padding:10px 16px; background:#3b5998; color:white; text-decoration:none; border-radius:6px;">📞
+                    Hablamos? </a></a></p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
